@@ -1,30 +1,24 @@
-import { StrictMode } from "react";
-import { createRoot, hydrateRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App";
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
-const container = document.getElementById("root")!;
-const page = (
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+function mountCarHub() {
+  const rootElement = document.getElementById('root');
+  if (!rootElement) return;
 
-// Keep the usable static version if a browser cannot start React.
-const backup = container.cloneNode(true);
-const options = {
-  onUncaughtError(error: unknown) {
-    console.error(error);
-    container.replaceWith(backup);
-  },
-};
+  createRoot(rootElement).render(
+    <StrictMode>
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    </StrictMode>
+  );
+}
 
-if (import.meta.env.DEV || !container.hasChildNodes()) {
-  createRoot(container, options).render(page);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountCarHub, { once: true });
 } else {
-  hydrateRoot(container, page, options);
+  mountCarHub();
 }
-if (!window.HTMLDialogElement?.prototype.showModal) {
-  container.setAttribute("data-no-dialog", "");
-}
-container.removeAttribute("data-static");
