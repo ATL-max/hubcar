@@ -7,7 +7,7 @@ export const catalog = 'https://carhub54.ru';
 export const links = {
   telegram: {
     label: 'Telegram',
-    caption: '@car_hub54',
+    caption: '@CAR_HUB54',
     url: 'https://t.me/car_hub54',
   },
   max: {

@@ -4,12 +4,14 @@ import { address, dial, phone } from './business';
 import { Channels, Contacts } from './ContactLinks';
 import { Buyout, Guarantee } from './Information';
 import { PartsFinder } from './PartsFinder';
+import { PromoBanner } from './PromoBanner';
+import { Reviews } from './Reviews';
 import { Wordmark } from './Wordmark';
 
 const navigation = [
   ['parts', 'Запчасти'],
   ['buyout', 'Выкуп авто'],
-  ['guarantee', 'Гарантия'],
+  ['guarantee', 'Гарантия и возврат'],
   ['reviews', 'Отзывы'],
   ['contacts', 'Контакты'],
 ];
@@ -93,8 +95,10 @@ export default function App() {
       <Header />
       <main>
         <PartsFinder />
+        <PromoBanner />
         <Buyout />
         <Guarantee />
+        <Reviews />
         <Contacts />
       </main>
       <footer>

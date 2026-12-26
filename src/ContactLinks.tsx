@@ -99,14 +99,14 @@ export function Contacts() {
           </address>
         </div>
         <div>
-          <h2>Наши каналы</h2>
-          <p>Подписчикам наших каналов даём персональные скидки на запчасти.</p>
+          <h2>Каналы CarHub54</h2>
+          <p>Подпишись — и получишь <strong>персональную скидку.</strong> Серьёзно, без болтовни.</p>
           <ContactLink id="telegram" />
           <ContactLink id="max" />
         </div>
-        <div id="reviews">
-          <h2>Оставить отзыв</h2>
-          <p>Расскажите о покупке в CarHub54 на удобной для вас площадке.</p>
+        <div>
+          <h2>Оставьте отзыв</h2>
+          <p>Как встала запчасть? Расскажите о&nbsp;покупке на&nbsp;Яндекс Картах или в&nbsp;2ГИС.</p>
           <ContactLink id="yandex" />
           <ContactLink id="gis" />
         </div>

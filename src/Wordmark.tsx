@@ -1,9 +1,9 @@
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, tagline = false }: { className?: string; tagline?: boolean }) {
   return (
     <svg
       role="img"
-      aria-label="CarHub54"
-      viewBox="147 114 2392 688"
+      aria-label={tagline ? 'CarHub54, выкуп авто и запчасти' : 'CarHub54'}
+      viewBox={tagline ? '147 114 2392 730' : '147 114 2392 688'}
       className={className}
       fillRule="evenodd"
     >
@@ -16,7 +16,13 @@ export function Wordmark({ className }: { className?: string }) {
         <path d="M507 337H311q-109 0-109 108v176q0 109 109 109c69 0 134-4 196-10v-77c-67 5-119 9-176 9q-32 0-32-32V448q0-32 32-32h176z" />
         <path d="M576 436c55-6 114-9 162-9q102 0 102 99v199h-85l-6-28c-24 18-58 33-103 33h-9q-88 0-88-89v-12q0-89 91-89h103v-10q0-33-33-33c-37 0-85 3-134 8zm167 165h-72q-25 0-25 23v4q0 24 24 24c31 0 53-6 73-14z" />
         <path d="M906 432h84l6 36c30-29 64-41 109-41h14v86h-37c-31 0-56 5-79 15v197h-97z" />
-        <circle cx="2454" cy="287" r="74" fill="none" stroke="#fff" strokeWidth="8" />
+        {tagline && (
+          <text x="197" y="820" textLength="920" lengthAdjust="spacingAndGlyphs"
+            fontFamily="Inter, Arial, sans-serif" fontSize="90" fontWeight="430" letterSpacing="0">
+            выкуп авто &bull; запчасти
+          </text>
+        )}
+        <circle cx="2454" cy="287" r="74" fill="#090909" stroke="#fff" strokeWidth="8" />
         <path d="M2421 258h33v11h-24l-1 11c3-2 7-3 11-3 11 0 18 8 18 19 0 12-9 21-23 21-12 0-21-7-22-17h13c1 4 4 7 9 7 6 0 10-4 10-11 0-6-4-10-10-10-4 0-7 2-9 5l-10-2zm65 0h15v35h7v10h-7v13h-12v-13h-28v-10zm3 13-16 22h16z" />
       </g>
       <rect x="1172" y="279" width="1265" height="518" rx="110" fill="currentColor" />

@@ -8,10 +8,10 @@ import parts from './parts.json';
 
 const categories = {
   engine: 'Двигатели',
-  transmission: 'Трансмиссия',
+  transmission: 'КПП и привод',
   suspension: 'Подвеска',
   headlight: 'Оптика',
-  door: 'Кузов',
+  door: 'Кузовщина',
   alternator: 'Электрика',
   wheel: 'Салон',
   brake: 'Тормоза',
@@ -26,7 +26,7 @@ const makes = [
   'Nissan', 'Opel', 'Peugeot', 'Renault', 'Seat', 'Skoda', 'Smart', 'Subaru', 'Volkswagen', 'Лада',
 ];
 const synonyms: Record<string, string> = {
-  dvigatel: 'двс мотор двигатели',
+  dvigatel: 'двс мотор движок двигатели',
   akpp: 'кпп коробка передач автомат',
   mkpp: 'кпп коробка передач механика',
   variator: 'кпп коробка передач cvt',
@@ -47,7 +47,9 @@ function normalize(text: string) {
 const index = categoryIds.flatMap((category) =>
   Object.entries(parts[category]).map(([slug, { name, makes }], order) => ({
     category, slug, name, makes, order,
-    keywords: normalize(`${categories[category]} ${name} ${synonyms[slug] ?? ''} ${slug}`),
+    keywords: normalize([
+      categories[category], category === 'transmission' ? 'трансмиссия' : '', name, synonyms[slug], slug,
+    ].join(' ')),
   })),
 ).sort((a, b) => a.order - b.order);
 
@@ -72,7 +74,7 @@ function SearchDialog({ initial, close }: { initial: Filter; close: () => void }
           data-initial-focus={initial ? undefined : ''}
           className="min-w-0 flex-1 outline-none"
           name="part"
-          placeholder="Название запчасти"
+          placeholder="Например, фара или АКПП"
           aria-label="Название запчасти"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -109,7 +111,7 @@ function SearchDialog({ initial, close }: { initial: Filter; close: () => void }
           <ChevronDown aria-hidden size={17} />
         </div>
       </div>
-      <p className="text-gray mb-4 text-sm">Фото, цены и наличие откроются на <a className="underline hover:text-white" href={makeUrl} target="_blank" rel="noopener noreferrer">carhub54.ru</a></p>
+      <p className="text-gray mb-4 text-sm">Выберите деталь, чтобы увидеть фото и цены на <a className="underline hover:text-white" href={makeUrl} target="_blank" rel="noopener noreferrer">carhub54.ru</a></p>
       <span className="sr-only" role="status">Результатов: {matches.length}</span>
       <div className="part-results" key={`${query}:${filter}:${make}`}>
         {matches.length ? matches.map(({ slug, name }, position) => (
@@ -125,7 +127,7 @@ function SearchDialog({ initial, close }: { initial: Filter; close: () => void }
           </a>
         )) : (
           <div role="status" className="flex h-full flex-col items-center justify-center gap-4 text-center">
-            <p>Нет совпадений. Уточните наличие по телефону:</p>
+            <p>Не нашли деталь? Позвоните, проверим на складе.</p>
             <a className="inline-flex items-center gap-2 font-bold" href={dial}><Phone size={18} />{phone}</a>
             <button className="text-orange text-sm" onClick={() => { setQuery(''); setFilter(''); setMake('vse-marki'); }}>
               Сбросить фильтры
@@ -153,10 +155,10 @@ export function PartsFinder() {
         <Photo className="hero-image" name="workshop" fetchPriority="high" />
         <div className="wrap hero-content">
           <h1 id="title">
-            <Wordmark className="hero-logo text-orange" />
-            <span>Авторазбор в Новосибирске</span>
+            <Wordmark className="hero-logo text-orange" tagline />
+            <span>Знаем толк в <em>разборках.</em></span>
           </h1>
-          <p>Выкупаем авто и продаём <span className="whitespace-nowrap">б/у</span> запчасти с&nbsp;гарантией. Отправляем по всей России.</p>
+          <p>Авторазбор в Новосибирске. <span className="whitespace-nowrap">Б/у</span> запчасти с&nbsp;гарантией. Разбираем быстро, говорим честно, отправляем по России.</p>
           <div className="hero-actions flex items-center">
             <button className="button primary" form="parts-search" aria-haspopup="dialog" onClick={(event) => openSearch(event, '')}>
               <Search size={21} aria-hidden /> Найти запчасть
@@ -167,7 +169,7 @@ export function PartsFinder() {
       </section>
       <section className="catalog wrap" id="parts" aria-labelledby="catalog-title">
         <div className="catalog-heading flex items-center justify-between gap-2">
-          <h2 className="title" id="catalog-title">Каталог запчастей</h2>
+          <h2 className="title" id="catalog-title">Запчасти с разбора</h2>
           <a className="text-link" href={`${catalog}/vse-marki/`} target="_blank" rel="noopener noreferrer">
             Весь каталог <ArrowUpRight size={20} aria-hidden />
           </a>
