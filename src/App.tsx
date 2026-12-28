@@ -3,7 +3,6 @@ import AgeGate from "./components/AgeGate";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import TrustStrip from "./components/TrustStrip";
-import Catalog from "./components/Catalog";
 import Donors from "./components/Donors";
 import JokeStrip from "./components/JokeStrip";
 import Buyout from "./components/Buyout";
@@ -21,7 +20,6 @@ export default function App() {
       <main>
         <Hero />
         <TrustStrip />
-        <Catalog />
         <Donors />
         <JokeStrip />
         <Buyout />

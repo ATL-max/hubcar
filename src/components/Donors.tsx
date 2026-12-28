@@ -116,7 +116,7 @@ export default function Donors() {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-ink border border-line2 text-cream font-bold text-xs sm:text-sm hover:border-accent transition"
             >
               <Send className="w-4 h-4 text-accent" />
-              Канал
+              Канал • скидка
             </a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, Copy, Phone, Search, Sparkles, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Copy, Phone, Search, Send, Sparkles, Star } from "lucide-react";
 import Logo from "./Logo";
 import {
   BRANDS,
@@ -65,22 +65,27 @@ export default function Hero() {
 
             <p className="text-fog text-sm sm:text-base font-medium leading-relaxed mt-4 max-w-lg">
               Б/у запчасти без стеснения: снимаем с машин двери, моторы, бамперы и коробки.
-              Показываем крупным планом, со всеми царапинами. Понравилась — забирай, от 500 ₽.
+              Показываем крупным планом, со всеми царапинами. Подписчикам канала — со скидкой, от&nbsp;500&nbsp;₽.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mt-6">
               <a
-                href="#parts"
+                href={CONTACTS.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="manga-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-accent text-deep font-black text-sm sm:text-base border-2 border-deep"
               >
-                Смотреть запчасти
-                <ArrowRight className="w-4 h-4" />
+                <Send className="w-4 h-4" />
+                Подписаться на канал
               </a>
               <a
-                href="#buyout"
+                href={CONTACTS.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="manga-btn inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-panel text-cream font-black text-sm sm:text-base border-2 border-line2 hover:border-cream"
               >
-                Продать машину
+                Смотреть запчасти
+                <ArrowUpRight className="w-4 h-4 text-accent" />
               </a>
             </div>
 

@@ -20,7 +20,7 @@ export default function ClubContacts() {
     <section id="contacts" className="scroll-mt-24 veil py-14 sm:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Клуб со скидкой */}
-        <div className="manga-panel bg-panel border-2 border-accent rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-6">
+        <div id="club" className="scroll-mt-24 manga-panel bg-panel border-2 border-accent rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-6">
           <div className="flex-1 min-w-0">
             <div className="inline-flex items-center gap-2 text-accent text-xs font-black uppercase tracking-wider">
               <Users className="w-4 h-4" /> Клуб CarHub54
@@ -30,7 +30,7 @@ export default function ClubContacts() {
             </h2>
             <ul className="mt-4 space-y-2 text-sm font-medium text-sand">
               <li className="flex items-center gap-2 sm:whitespace-nowrap">
-                <span className="text-accent font-black">•</span> Подписчикам скидка на детали
+                <span className="text-accent font-black">•</span> Скидка своим — просто покажи подписку
               </li>
               <li className="flex items-center gap-2 sm:whitespace-nowrap">
                 <span className="text-accent font-black">•</span> Новенькие — раньше, чем на сайте

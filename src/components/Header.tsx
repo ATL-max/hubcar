@@ -4,8 +4,9 @@ import Logo from "./Logo";
 import { CONTACTS } from "../data/site";
 
 const LINKS = [
-  { label: "Запчасти", href: "#parts" },
+  { label: "Подбор", href: "#pick" },
   { label: "В разборе", href: "#donors" },
+  { label: "Скидки", href: "#club" },
   { label: "Выкуп авто", href: "#buyout" },
   { label: "Контакты", href: "#contacts" },
 ];
