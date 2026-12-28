@@ -1,31 +1,53 @@
-import Logo from "./Logo";
-import { CONTACTS } from "../data/site";
+import { CONTACTS, NAV, REVIEWS } from "@/data/content";
 
-export default function Footer() {
+import { Logo } from "./Logo";
+
+export function Footer() {
   return (
-    <footer className="veil-strip py-8 sm:py-10 pb-28 md:pb-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div className="flex flex-col items-start gap-2">
-          <Logo size="md" />
-          <p className="font-hand text-fog text-xl font-bold mt-1">
-            Это был авторазбор. А ты что подумал?
-          </p>
+    <footer className="site-footer ink-board">
+      <div className="shell">
+        <div className="footer-main">
+          <div>
+            <a href="#top" className="brand-link" aria-label="А-Принт: в начало страницы">
+              <Logo />
+            </a>
+            <p>
+              Мастерская рекламы
+              <br />в Новосибирске
+            </p>
+          </div>
+          <nav className="footer-nav" aria-label="Разделы сайта">
+            {NAV.map(({ id, label }) => (
+              <a href={`#${id}`} key={id}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="footer-contact">
+            <a href={CONTACTS.phoneHref}>{CONTACTS.phoneDisplay}</a>
+            <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>
+            <div className="flex gap-4">
+              <a href={CONTACTS.whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              <a href={CONTACTS.telegramHref} target="_blank" rel="noopener noreferrer">
+                Telegram
+              </a>
+            </div>
+          </div>
+          <div className="footer-reviews">
+            <h3>Отзывы</h3>
+            {Object.values(REVIEWS).map(({ name, writeLabel, writeUrl }) => (
+              <a key={name} href={writeUrl} target="_blank" rel="noopener noreferrer">
+                {writeLabel}
+              </a>
+            ))}
+          </div>
         </div>
-        <div className="text-xs font-semibold text-ash sm:text-right space-y-1.5">
-          <a href={`tel:${CONTACTS.phoneRaw}`} className="block text-cream font-extrabold text-sm hover:text-accent transition">
-            {CONTACTS.phoneDisplay}
-          </a>
-          <p>{CONTACTS.fullAddress}</p>
+        <div className="colophon">
+          <p>© {new Date().getFullYear()} Мастерская рекламы «А-Принт»</p>
           <p>
-            © {new Date().getFullYear()} CarHub54 •{" "}
-            <a href={CONTACTS.siteUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-cream transition">
-              carhub54.ru
-            </a>
-          </p>
-          <p>
-            <a href="#privacy" className="text-accent hover:text-cream transition">
-              Согласие на обработку персональных данных
-            </a>
+            Цены на сайте не являются публичной офертой. <a href="politika.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>Политика обработки персональных данных</a>
           </p>
         </div>
       </div>
