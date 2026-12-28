@@ -66,7 +66,7 @@ export default function Hero() {
 
             <p className="text-fog text-sm sm:text-base font-medium leading-relaxed mt-4 max-w-lg">
               Б/у запчасти без стеснения: снимаем с машин двери, моторы, бамперы и коробки.
-              Показываем крупным планом, со всеми царапинами. Подписчикам канала — со скидкой, от&nbsp;500&nbsp;₽.
+              Показываем крупным планом, со всеми царапинами. Понравилась — забирай, от&nbsp;500&nbsp;₽.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mt-6">
