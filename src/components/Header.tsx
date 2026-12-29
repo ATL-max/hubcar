@@ -35,7 +35,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <PremiumBadge compact className="hidden xl:inline-flex" />
+          <PremiumBadge compact className="hidden xl:inline-flex" aria-label="Скидка за подписку" />
           <a
             href={`tel:${CONTACTS.phoneRaw}`}
             className="manga-btn hidden sm:inline-flex items-center gap-2 bg-accent text-deep font-black text-sm px-4 py-2.5 rounded-lg border-2 border-deep whitespace-nowrap"

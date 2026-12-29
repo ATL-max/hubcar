@@ -18,13 +18,24 @@ export const CONTACTS = {
   maxUrl: "https://max.ru/channel_carhub54",
   dgisUrl: "https://2gis.ru/novosibirsk/firm/70000001076310143",
   dgisReviewsUrl: "https://2gis.ru/novosibirsk/firm/70000001076310143/tab/reviews",
+  // Вход в бокс 1113а (Игарская ул., 64, корп. 3) — точка взята из карточки CarHub54 в 2ГИС.
+  // Гаражный массив 64 к3 тянется почти на 500 м, поэтому маршрут строим именно ко входу, а не к центру массива.
+  mapLat: 55.103512,
+  mapLon: 82.940437,
   yandexMapsUrl:
-    "https://yandex.ru/maps/65/novosibirsk/?text=CarHub54%20%D0%98%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2064%D0%BA3",
+    "https://yandex.ru/maps/65/novosibirsk/?ll=82.940437%2C55.103512&z=18&pt=82.940437%2C55.103512%2Cpm2orm",
 };
+
+/** Маршрут в Яндекс Картах от текущего местоположения прямо ко входу в бокс 1113а */
+export const yandexRouteUrl = `https://yandex.ru/maps/65/novosibirsk/?ll=${CONTACTS.mapLon}%2C${CONTACTS.mapLat}&mode=routes&rtext=~${CONTACTS.mapLat}%2C${CONTACTS.mapLon}&rtt=auto&z=17`;
 
 /** Ссылка, которая открывает SMS менеджеру с готовым текстом (iOS и Android) */
 export const smsLink = (text: string) =>
   `sms:${CONTACTS.phoneRaw}?&body=${encodeURIComponent(text)}`;
+
+/** Ссылка Telegram: открывает выбор чата с уже вставленным текстом заявки */
+export const telegramShareLink = (text: string) =>
+  `https://t.me/share/url?url=${encodeURIComponent(CONTACTS.siteUrl)}&text=${encodeURIComponent(text)}`;
 
 // Экран «18+» при первом заходе. Чтобы убрать его, поставьте enabled: false
 export const GATE = {

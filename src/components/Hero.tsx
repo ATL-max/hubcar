@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Copy, Phone, Search, Send, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Check, Copy, Phone, Search, Sparkles, Star } from "lucide-react";
 import Logo from "./Logo";
 import PremiumBadge from "./PremiumBadge";
 import {
@@ -66,31 +66,10 @@ export default function Hero() {
 
             <p className="text-fog text-sm sm:text-base font-medium leading-relaxed mt-4 max-w-lg">
               Б/у запчасти без стеснения: снимаем с машин двери, моторы, бамперы и коробки.
-              Показываем крупным планом, со всеми царапинами. Понравилась — забирай, от&nbsp;500&nbsp;₽.
+              Показываем крупным планом, со всеми царапинами. Понравилась — забирай.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 mt-6">
-              <a
-                href={CONTACTS.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="manga-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-accent text-deep font-black text-sm sm:text-base border-2 border-deep"
-              >
-                <Send className="w-4 h-4" />
-                Подписаться на канал
-              </a>
-              <a
-                href={CONTACTS.siteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="manga-btn inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-panel text-cream font-black text-sm sm:text-base border-2 border-line2 hover:border-cream"
-              >
-                Смотреть запчасти
-                <ArrowUpRight className="w-4 h-4 text-accent" />
-              </a>
-            </div>
-
-            <p className="font-hand text-accent text-[22px] sm:text-2xl font-bold mt-5 rotate-[-1deg]">
+            <p className="font-hand text-accent text-[22px] sm:text-2xl font-bold mt-6 rotate-[-1deg]">
               Двое мужиков, одна Skoda и подъёмник. Дальше додумай сам.
             </p>
           </div>

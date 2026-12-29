@@ -89,7 +89,7 @@ export default function PremiumBadge({ compact = false, className = "" }: Premiu
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
-          className={`inline-flex items-center gap-1.5 bg-accent text-deep border border-deep rounded-md px-2.5 py-1 font-display text-[10px] leading-none tracking-[0.08em] whitespace-nowrap cursor-pointer ${className}`}
+          className={`items-center gap-1.5 bg-accent text-deep border border-deep rounded-md px-2.5 py-1 font-display text-[10px] leading-none tracking-[0.08em] whitespace-nowrap cursor-pointer ${className}`}
           title="Подпишись на канал — получи скидку"
         >
           <Crown className="w-3 h-3" />
@@ -122,8 +122,7 @@ export default function PremiumBadge({ compact = false, className = "" }: Premiu
               Нажми и выбери канал: Telegram или MAX.
             </p>
             <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-extrabold">
-              <span className="inline-flex items-center gap-1.5 bg-deep text-accent px-2.5 py-1 rounded-md">
-                <Send className="w-3 h-3" />
+              <span className="inline-flex items-center bg-deep text-accent px-2.5 py-1 rounded-md">
                 ПОДПИСКА = СКИДКА 5%
               </span>
               <span className="text-deep/70">Выбери свой канал</span>

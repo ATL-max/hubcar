@@ -1,6 +1,6 @@
 import { ArrowUpRight, Clock, MapPin, Navigation, Phone, ShieldCheck, Star, Users } from "lucide-react";
 import PremiumBadge from "./PremiumBadge";
-import { CONTACTS } from "../data/site";
+import { CONTACTS, yandexRouteUrl } from "../data/site";
 
 export default function ClubContacts() {
   return (
@@ -90,7 +90,7 @@ export default function ClubContacts() {
             </a>
             <div className="grid grid-cols-2 gap-2.5">
               <a
-                href={CONTACTS.yandexMapsUrl}
+                href={yandexRouteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-ink border border-line2 text-cream font-bold text-xs hover:border-accent transition"

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Banknote, Camera, Check, Edit3, MessageSquareText, Phone, Sofa, Truck } from "lucide-react";
-import { CONTACTS, smsLink } from "../data/site";
+import { Banknote, Camera, Check, Copy, Edit3, MessageCircle, Phone, Send, Sofa, Truck } from "lucide-react";
+import { CONTACTS, telegramShareLink } from "../data/site";
 import { copyToClipboard } from "../utils/clipboard";
 
 const CONDITIONS = ["На ходу", "После ДТП", "Не заводится"];
@@ -192,8 +192,8 @@ export default function Buyout() {
                   Анкета готова. Слабо отправить?
                 </h3>
                 <p className="text-deep/75 text-sm font-semibold mt-2">
-                  Отправь её по SMS или просто позвони. Цену назовём минут за десять.
-                  {copied && " Текст на всякий случай уже скопирован."}
+                  Отправь её в Telegram или MAX — цену назовём минут за десять. А можешь просто позвонить.
+                  {copied && " Текст заявки уже скопирован."}
                 </p>
 
                 <div className="bg-white border-2 border-deep/15 rounded-xl p-4 my-4 font-mono text-xs leading-relaxed text-deep whitespace-pre-line">
@@ -201,19 +201,40 @@ export default function Buyout() {
                 </div>
 
                 <a
-                  href={smsLink(message)}
+                  href={telegramShareLink(message)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="manga-btn w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-accent text-deep font-black text-base border-2 border-deep mb-3"
                 >
-                  <MessageSquareText className="w-4 h-4" />
-                  Отправить SMS
+                  <Send className="w-4 h-4" />
+                  Отправить в Telegram
                 </a>
                 <a
-                  href={`tel:${CONTACTS.phoneRaw}`}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-deep text-cream font-bold text-base"
+                  href={CONTACTS.maxUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-deep text-cream font-bold text-base mb-3"
                 >
-                  <Phone className="w-4 h-4 text-accent" />
-                  {CONTACTS.phoneDisplay}
+                  <MessageCircle className="w-4 h-4 text-accent" />
+                  Отправить в MAX
                 </a>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={async () => setCopied(await copyToClipboard(message))}
+                    className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-white border-2 border-deep/20 text-deep font-bold text-xs cursor-pointer hover:border-deep/50 transition"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    Скопировать текст
+                  </button>
+                  <a
+                    href={`tel:${CONTACTS.phoneRaw}`}
+                    className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-deep text-cream font-bold text-xs"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-accent" />
+                    Позвонить
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={() => setDone(false)}

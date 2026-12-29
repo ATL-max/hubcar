@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight, CarFront, Send } from "lucide-react";
-import { CONTACTS, DONORS } from "../data/site";
+import { ArrowRight, Send } from "lucide-react";
+import { DONORS } from "../data/site";
 
 export default function Donors() {
   return (
@@ -88,38 +88,6 @@ export default function Donors() {
           ))}
         </div>
 
-        {/* Ссылка на живой список машин в разборе */}
-        <div className="mt-7 bg-panel border-2 border-line2 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <CarFront className="w-8 h-8 text-accent shrink-0 mt-0.5" />
-            <div>
-              <h3 className="font-display text-cream text-base sm:text-lg">Кто следующая на подъёмник?</h3>
-              <p className="text-fog text-xs sm:text-sm font-medium mt-1">
-                Полный список машин в разборе — на сайте. Новеньких сначала показываем в Telegram.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <a
-              href={CONTACTS.donorsPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="manga-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-accent text-deep font-black text-xs sm:text-sm border-2 border-deep"
-            >
-              Все авто в разборе
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a
-              href={CONTACTS.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-ink border border-line2 text-cream font-bold text-xs sm:text-sm hover:border-accent transition"
-            >
-              <Send className="w-4 h-4 text-accent" />
-              Канал • скидка
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );
