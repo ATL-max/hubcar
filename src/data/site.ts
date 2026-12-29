@@ -33,13 +33,17 @@ export const yandexRouteUrl = `https://yandex.ru/maps/65/novosibirsk/?ll=${CONTA
 export const smsLink = (text: string) =>
   `sms:${CONTACTS.phoneRaw}?&body=${encodeURIComponent(text)}`;
 
-// Кому уходят анкеты на выкуп (личные контакты, не каналы)
+// Контакты именно блока «Выкуп авто» (остальной сайт использует CONTACTS)
+export const BUYOUT_PHONE_DISPLAY = "+7 (903) 999-88-80";
+export const BUYOUT_PHONE_RAW = "+79039998880";
+export const BUYOUT_TELEGRAM_URL = "https://t.me/CarHub54";
+
 export const BUYOUT_MAX_URL =
   "https://max.ru/u/f9LHodD0cOKBu6ZBQjW3hY4u2ZPMFUexAL_l1ftLuSNXKzEgEfEJCmh-93w";
 
-/** Открывает личный чат @keld008 с уже вставленным текстом заявки */
+/** Открывает Telegram @CarHub54 с уже вставленным текстом заявки на выкуп */
 export const buyoutTelegramLink = (text: string) =>
-  `https://t.me/keld008?text=${encodeURIComponent(text)}`;
+  `${BUYOUT_TELEGRAM_URL}?text=${encodeURIComponent(text)}`;
 
 // Экран «18+» при первом заходе. Чтобы убрать его, поставьте enabled: false
 export const GATE = {

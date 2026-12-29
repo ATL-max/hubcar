@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Banknote, Camera, Check, Copy, Edit3, MessageCircle, Phone, Send, Sofa, Truck } from "lucide-react";
-import { BUYOUT_MAX_URL, CONTACTS, buyoutTelegramLink } from "../data/site";
+import { BUYOUT_MAX_URL, BUYOUT_PHONE_DISPLAY, BUYOUT_PHONE_RAW, buyoutTelegramLink } from "../data/site";
 import { copyToClipboard } from "../utils/clipboard";
 
 const CONDITIONS = ["На ходу", "После ДТП", "Не заводится"];
@@ -229,11 +229,11 @@ export default function Buyout() {
                     Скопировать текст
                   </button>
                   <a
-                    href={`tel:${CONTACTS.phoneRaw}`}
-                    className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-deep text-cream font-bold text-xs"
+                    href={`tel:${BUYOUT_PHONE_RAW}`}
+                    className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-deep text-cream font-bold text-xs text-center leading-tight"
                   >
-                    <Phone className="w-3.5 h-3.5 text-accent" />
-                    Позвонить
+                    <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
+                    {BUYOUT_PHONE_DISPLAY}
                   </a>
                 </div>
                 <button
