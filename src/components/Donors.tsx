@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Send } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { CONTACTS, DONORS, normalizeDonors, type Donor } from "../data/site";
 import { assetUrl } from "../utils/assetUrl";
 
@@ -26,7 +26,7 @@ function DonorCard({ d }: { d: Donor }) {
           target="_blank"
           rel="noopener noreferrer"
           className="block relative"
-          title="Смотреть оригинальный пост в Telegram"
+          title="Смотреть оригинальный пост в MAX"
         >
           <img
             src={currentSrc}
@@ -42,7 +42,7 @@ function DonorCard({ d }: { d: Donor }) {
             {d.tag}
           </span>
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-cream text-[11px] font-bold bg-deep/85 px-2.5 py-1 rounded-md">
-            <Send className="w-3 h-3 text-accent" /> Смотреть в Telegram
+            <MessageCircle className="w-3 h-3 text-accent" /> Смотреть в MAX
           </span>
         </a>
 
@@ -139,14 +139,14 @@ export default function Donors() {
               Сняли с них всё. И засняли
             </h2>
             <p className="text-fog text-sm sm:text-base font-medium mt-2">
-              Реальные фото из{" "}
+              Реальные фото из нашего{" "}
               <a
-                href={CONTACTS.telegramUrl}
+                href={CONTACTS.maxUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent underline decoration-dotted hover:text-cream transition"
               >
-                {CONTACTS.telegramHandle}
+                канала MAX
               </a>
               . Новая машина в канале — сразу появляется здесь.
             </p>
