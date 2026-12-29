@@ -37,6 +37,10 @@ git push -u origin main
 
 Цены, шутки и подписи к деталям — в `src/data/site.ts`, тексты разделов — в `src/components`,
 картинки — в `public/images`. Экран «18+» отключается там же, в `site.ts`: `GATE` → `enabled: false`.
+
+Блок **«Разделись полностью»** синхронизируется с каналом `@CAR_HUB54` через `scripts/sync-telegram.mjs`:
+- на GitHub каждые 30 минут запускается `.github/workflows/sync-telegram.yml`, подтягивает новые посты и фото и обновляет `docs/`;
+- локально можно обновить вручную командой `node scripts/sync-telegram.mjs`.
 Нужен Node.js 22.12 или новее.
 
 ```bash

@@ -89,8 +89,12 @@ export const POPULAR_BRANDS: Brand[] = POPULAR_BRAND_SLUGS.map(
 
 export const PART_SUGGESTIONS = ["Двигатель", "Дверь", "Фара", "Бампер", "Коробка", "Суппорт / тормоза"];
 
+import rawDonors from "./donors.json";
+
 export type Donor = {
   id: string;
+  postId?: number;
+  publishedAt?: string;
   tag: string;
   title: string;
   specsLine: string;
@@ -98,61 +102,20 @@ export type Donor = {
   points: string[];
   image: string;
   imageAlt: string;
+  gallery?: string[];
   partsUrl: string;
   partsLabel: string;
   postUrl: string;
 };
 
-export const DONORS: Donor[] = [
-  {
-    id: "almera",
-    tag: "МОТОР 75 000 ₽",
-    title: "Nissan Almera G15",
-    specsLine: "2014 • K4M 1.6 • АКПП",
-    hook: "Сколько их было до нас? В анкете честно: «бесконечность».",
-    points: [
-      "Пробег не знаем, зато мотор K4M под автомат отдаём за 75 000 ₽",
-      "Родная краска, кроме бамперов, крыльев и крышки багажника",
-    ],
-    image: assetUrl("images/blog-almera.jpg"),
-    imageAlt: "Белая Nissan Almera с инеем на капоте зимой",
-    partsUrl: "https://carhub54.ru/nissan/",
-    partsLabel: "Запчасти Nissan",
-    postUrl: "https://t.me/Car_Hub54/16",
-  },
-  {
-    id: "rapid",
-    tag: "БЕЗ ВСЕГО",
-    title: "Skoda Rapid",
-    specsLine: "2017 • CWV 1.6 • АКПП 6 ст.",
-    hook: "163 468 км стеснялась. На подъёмнике разделась до лонжеронов.",
-    points: [
-      "Детали на Rapid от 500 ₽",
-      "Ходовка, электрика, обвес. Снимали вдвоём",
-    ],
-    image: assetUrl("images/blog-rapid.jpg"),
-    imageAlt: "Кузов Skoda Rapid на подъёмнике в боксе разбора",
-    partsUrl: "https://carhub54.ru/skoda/",
-    partsLabel: "Запчасти Skoda",
-    postUrl: "https://t.me/Car_Hub54/5",
-  },
-  {
-    id: "accent",
-    tag: "ВСЁ СВОЁ",
-    title: "Hyundai Accent",
-    specsLine: "2008 • 1.6 • МКПП",
-    hook: "338 980 км опыта. И почти всё натуральное.",
-    points: [
-      "Родная краска, кроме капота и заднего крыла",
-      "Мотор 1.6 и механика. Любит, когда руками",
-    ],
-    image: assetUrl("images/blog-accent.jpg"),
-    imageAlt: "Hyundai Accent в разборе в гараже, снятая дверь и мотор рядом",
-    partsUrl: "https://carhub54.ru/hyundai/",
-    partsLabel: "Запчасти Hyundai",
-    postUrl: "https://t.me/Car_Hub54/24",
-  },
-];
+export function normalizeDonors(items: Donor[]): Donor[] {
+  return items.map((d) => ({
+    ...d,
+    image: d.image.startsWith("http") ? d.image : assetUrl(d.image),
+  }));
+}
+
+export const DONORS: Donor[] = normalizeDonors(rawDonors as Donor[]);
 
 // Правило: каждая шутка буквально про железо, остальное читатель додумывает сам
 export const JOKES: { text: string; note: string }[] = [
