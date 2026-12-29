@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Banknote, Camera, Check, Copy, Edit3, MessageCircle, Phone, Send, Sofa, Truck } from "lucide-react";
-import { CONTACTS, telegramShareLink } from "../data/site";
+import { BUYOUT_MAX_URL, CONTACTS, buyoutTelegramLink } from "../data/site";
 import { copyToClipboard } from "../utils/clipboard";
 
 const CONDITIONS = ["На ходу", "После ДТП", "Не заводится"];
@@ -192,7 +192,7 @@ export default function Buyout() {
                   Анкета готова. Слабо отправить?
                 </h3>
                 <p className="text-deep/75 text-sm font-semibold mt-2">
-                  Отправь её в Telegram или MAX — цену назовём минут за десять. А можешь просто позвонить.
+                  Отправь её в Telegram или MAX — цену назовём минут за десять. В MAX вставь скопированный текст в чат. А можешь просто позвонить.
                   {copied && " Текст заявки уже скопирован."}
                 </p>
 
@@ -201,7 +201,7 @@ export default function Buyout() {
                 </div>
 
                 <a
-                  href={telegramShareLink(message)}
+                  href={buyoutTelegramLink(message)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="manga-btn w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-accent text-deep font-black text-base border-2 border-deep mb-3"
@@ -210,7 +210,8 @@ export default function Buyout() {
                   Отправить в Telegram
                 </a>
                 <a
-                  href={CONTACTS.maxUrl}
+                  href={BUYOUT_MAX_URL}
+                  onClick={() => void copyToClipboard(message).then(setCopied)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-deep text-cream font-bold text-base mb-3"
